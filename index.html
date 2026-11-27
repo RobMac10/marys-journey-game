@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Mary’s Journey Adventure: a board game of Mary Millar’s 1850 voyage from Plymouth to Bellevue. A game from The Shadow Fighter.">
+  <title>Mary’s Journey Adventure</title>
+  <link rel="stylesheet" href="assets/style.css?v=20261127a">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the game</a>
+
+  <div id="screen-title" class="screen is-on" role="main">
+    <header class="title-hero">
+      <button type="button" class="zoom title-cover" data-full="assets/images/chest/chest-closed.jpg" aria-label="View the memory chest larger">
+        <img src="assets/images/chest/chest-closed.jpg" width="1152" height="864" alt="A scuffed green wooden travel chest with an iron clasp, closed, sitting on a wooden table in warm window light.">
+      </button>
+      <p class="kicker">A game from The Shadow Fighter</p>
+      <h1>Mary’s Journey Adventure</h1>
+      <p class="lede">Walk Mary Millar’s voyage from Plymouth to Bellevue in 1850. Roll the die, face the storms, and collect treasures for the memory chest.</p>
+    </header>
+    <div class="title-actions">
+      <button type="button" class="btn primary" id="btn-play">Play</button>
+      <button type="button" class="btn" id="btn-how">How to play</button>
+      <button type="button" class="btn" id="btn-about">About and picture sources</button>
+    </div>
+    <footer class="site-foot">
+      <a href="https://robmac10.github.io/the-shadow-fighter/">From The Shadow Fighter</a>
+    </footer>
+  </div>
+
+  <div id="screen-how" class="screen" hidden>
+    <header class="bar">
+      <button type="button" class="btn back" data-back>Back</button>
+      <h1>How to play</h1>
+    </header>
+    <div class="panel prose">
+      <p>One to four players can play, passing the phone or tablet around.</p>
+      <p>Everyone starts at Plymouth, space 1. On your turn, roll the die and move that many spaces along the path.</p>
+      <p>If you land on a storm space — space 2, Atlantic Storm, or space 6, Indian Ocean — you must roll a 4, 5 or 6 before you can move on. If you roll 1, 2 or 3, stay where you are and try again on your next turn.</p>
+      <p>When you reach a new space, you will see a short moment from Mary’s journey. Some spaces let you add a treasure to the memory chest.</p>
+      <p>The first player to reach space 10, Bellevue Station, wins.</p>
+      <p>There is no sound. Tap a picture to see it larger.</p>
+      <button type="button" class="btn primary" data-back>Back</button>
+    </div>
+  </div>
+
+  <div id="screen-about" class="screen" hidden>
+    <header class="bar">
+      <button type="button" class="btn back" data-back>Back</button>
+      <h1>About and picture sources</h1>
+    </header>
+    <div class="panel prose" id="about-body">
+      <p>This game follows the board in <cite>The Shadow Fighter</cite>, a story of courage, memory and new beginnings, based on the real Mary Millar — also recorded as Mary Miller — an Earl Grey girl from the Mountmellick Workhouse. She left Plymouth on the <i>Tippoo Saib</i> on 8 April 1850 and reached Sydney on 29–30 July 1850. On 2 September she was sent to Moreton Bay on the steamer <i>Eagle</i>. Bellevue was a sheep station in the Brisbane Valley, near Wivenhoe.</p>
+      <p>Friends in the story, the Shadow Lord, the treasures added to the chest, and the exact first days at Bellevue are imagined, so a young reader can walk with her. The game does not invent facts where the record can be checked. Pictures of sailing ships and steamers are not portraits of the <i>Tippoo Saib</i> or the <i>Eagle</i>.</p>
+      <h2>Period pictures</h2>
+      <ul id="credit-period"></ul>
+      <h2>Illustrations</h2>
+      <p>The memory chest, its contents, the Shadow Lord, the Brisbane Valley road, Bellevue, and some voyage scenes are illustrations made for this game and for the book. They are not period pictures.</p>
+      <p><a href="https://robmac10.github.io/the-shadow-fighter/">From The Shadow Fighter</a></p>
+      <button type="button" class="btn primary" data-back>Back</button>
+    </div>
+  </div>
+
+  <div id="screen-setup" class="screen" hidden>
+    <header class="bar">
+      <button type="button" class="btn back" data-back>Back</button>
+      <h1>How many players?</h1>
+    </header>
+    <div class="panel">
+      <p class="lede setup-lede">Choose 1 to 4 players. Pass the device around.</p>
+      <div class="player-picks" role="group" aria-label="Number of players">
+        <button type="button" class="btn pick" data-players="1">1 player</button>
+        <button type="button" class="btn pick" data-players="2">2 players</button>
+        <button type="button" class="btn pick" data-players="3">3 players</button>
+        <button type="button" class="btn pick" data-players="4">4 players</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-play" class="screen" hidden>
+    <header class="bar play-bar">
+      <p class="turn-label" id="turn-label">Player 1’s turn</p>
+      <div class="play-tools">
+        <button type="button" class="btn icon" id="btn-chest" aria-label="Open the memory chest">Chest</button>
+        <button type="button" class="btn icon" id="btn-play-about" aria-label="About and picture sources">About</button>
+      </div>
+    </header>
+    <main id="main" class="play">
+      <div class="stage">
+        <button type="button" class="zoom stage-pic" id="stage-zoom" aria-label="View this picture larger">
+          <img id="stage-img" src="assets/images/spaces/plymouth.jpg" alt="">
+        </button>
+        <p class="stage-cap" id="stage-cap"></p>
+      </div>
+      <div class="board-wrap">
+        <div class="board" id="board" aria-label="The journey from Plymouth to Bellevue"></div>
+      </div>
+      <div class="controls">
+        <div class="die-wrap">
+          <div class="die" id="die" aria-hidden="true" data-face="1">
+            <span class="pip"></span>
+          </div>
+          <button type="button" class="btn primary" id="btn-roll">Roll the die</button>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <a href="https://robmac10.github.io/the-shadow-fighter/">From The Shadow Fighter</a>
+    </footer>
+  </div>
+
+  <div id="screen-win" class="screen" hidden>
+    <header class="title-hero win-hero">
+      <button type="button" class="zoom title-cover" id="win-zoom" data-full="assets/images/spaces/bellevue.jpg" aria-label="View Bellevue larger">
+        <img id="win-img" src="assets/images/spaces/bellevue.jpg" width="1152" height="864" alt="A modest slab-timber hut at sunset, with a green travel chest on the verandah, a gum leaf on the step, a kookaburra on the roof, and sheep in the paddock.">
+      </button>
+      <p class="kicker">Bellevue Station</p>
+      <h1 id="win-title">You have made it!</h1>
+      <p class="lede" id="win-text"></p>
+    </header>
+    <div class="win-chest">
+      <button type="button" class="zoom" data-full="assets/images/chest/chest-open-treasures.jpg" aria-label="View the open memory chest larger">
+        <img src="assets/images/chest/chest-open-treasures.jpg" width="1152" height="864" alt="The green chest stands open, with dresses inside and treasures — a stone, a star knot, an orange peel, a stitched cloth, letters and a gum leaf — set out on the table.">
+      </button>
+      <p class="stage-cap">Illustration. The open memory chest at the end of the journey.</p>
+    </div>
+    <div class="title-actions">
+      <button type="button" class="btn primary" id="btn-again">Play again</button>
+      <button type="button" class="btn" id="btn-win-chest">Look in the chest</button>
+    </div>
+    <footer class="site-foot">
+      <a href="https://robmac10.github.io/the-shadow-fighter/">From The Shadow Fighter</a>
+    </footer>
+  </div>
+
+  <div id="modal-event" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="event-title">
+    <div class="modal-card">
+      <p class="event-kicker" id="event-kicker"></p>
+      <h2 id="event-title"></h2>
+      <div class="event-pics" id="event-pics"></div>
+      <div class="prose" id="event-story"></div>
+      <div class="choices" id="event-choices"></div>
+      <button type="button" class="btn primary" id="event-continue" hidden>Continue</button>
+    </div>
+  </div>
+
+  <div id="modal-storm" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="storm-title">
+    <div class="modal-card storm-card">
+      <button type="button" class="zoom storm-pic" id="storm-zoom" aria-label="View the Shadow Lord larger">
+        <img src="assets/images/ui/shadow-lord.jpg" width="864" height="1152" alt="A tall hooded figure of dark sea-mist with two small yellow eyes, rising from a moonlit stormy sea.">
+      </button>
+      <p class="stage-cap">Illustration. The Shadow Lord.</p>
+      <h2 id="storm-title">A storm space</h2>
+      <p id="storm-text">You must roll a 4, 5 or 6 before you can move on.</p>
+      <div class="die-wrap">
+        <div class="die" id="storm-die" aria-hidden="true" data-face="1"><span class="pip"></span></div>
+        <button type="button" class="btn primary" id="btn-storm-roll">Roll for the storm</button>
+      </div>
+      <p class="status" id="storm-status" aria-live="polite"></p>
+      <button type="button" class="btn primary" id="storm-continue" hidden>Continue</button>
+    </div>
+  </div>
+
+  <div id="modal-chest" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="chest-title">
+    <div class="modal-card chest-card">
+      <div class="chest-head">
+        <h2 id="chest-title">The memory chest</h2>
+        <button type="button" class="btn" id="chest-close">Close</button>
+      </div>
+      <button type="button" class="zoom chest-hero" id="chest-hero-zoom" aria-label="View the chest larger">
+        <img id="chest-hero-img" src="assets/images/chest/chest-closed.jpg" alt="The green travel chest.">
+      </button>
+      <h3>Packed for the voyage</h3>
+      <div class="loot" id="loot-kit"></div>
+      <h3>Gathered along the way</h3>
+      <div class="loot" id="loot-found"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Magnified image">
+    <button type="button" class="lightbox-close" aria-label="Close the magnified image">&times;</button>
+    <div class="lightbox-stage"><img alt=""></div>
+  </div>
+
+  <script src="assets/data.js?v=20261127a"></script>
+  <script src="assets/app.js?v=20261127a"></script>
+</body>
+</html>
